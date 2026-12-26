@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown Maker — make a countdown link for any event</title>
+<meta name="description" content="Make a countdown for a launch, wedding, Eid, exam or trip. Pick the date, time and time zone, choose a theme, and share the link. Everyone sees the time left in their own time zone. Free, no sign-up.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top" id="hdr"><h1>Countdown Maker</h1><p>Make a countdown link for any event</p></header>
+<main>
+<section class="card" id="make">
+  <div class="row">
+    <label class="field" style="flex:1">Event name<input id="name" maxlength="80" placeholder="Our shop opening"></label>
+    <label class="field">Date<input id="date" type="date"></label><label class="field">Time<input id="time" type="time" value="09:00"></label>
+    <label class="field">Time zone<select id="tz"></select></label>
+    <label class="field">Theme<select id="theme"></select></label>
+  </div>
+  <button class="primary" id="create" type="button">Create countdown</button>
+  <p id="err" class="note" aria-live="polite"></p>
+</section>
+<section id="show" hidden>
+  <h2 id="title"></h2>
+  <div class="units" aria-live="off"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div></div>
+  <p id="state" aria-live="polite"></p>
+  <p class="when" id="when"></p>
+  <div class="row"><button type="button" id="copy">Copy link</button><button type="button" id="ics">Add to calendar</button><button type="button" id="edit">Make another</button></div>
+  <p id="cmsg" aria-live="polite"></p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/countdown-maker">Source on GitHub</a> · MIT · The countdown lives entirely in the link.</footer>
+<script src="countdown.js"></script><script src="app.js"></script>
+</body></html>
