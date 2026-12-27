@@ -22,15 +22,26 @@
     <label class="field">Time zone<select id="tz"></select></label>
     <label class="field">Theme<select id="theme"></select></label>
   </div>
+  <div class="row">
+    <label class="field" style="flex:1">Message (optional)<input id="msg" maxlength="200" placeholder="Doors open at 9. See you there!"></label>
+    <label class="field">Repeats<select id="rep"><option value="">Once</option><option value="y">Every year (birthday, anniversary)</option><option value="m">Every month (pay day, rent)</option></select></label>
+    <label class="field">Accent colour<input id="col" type="color" value="#1e9fe6"></label>
+  </div>
+  <div class="row"><label class="field" style="flex:1">Message when it arrives<input id="doneMsg" maxlength="80" placeholder="It's here! 🎉"></label><label class="field"><span><input id="prog" type="checkbox" checked> Show a progress bar from today</span></label></div>
+  <p class="note">Quick picks:</p><div class="chips" id="presets"></div>
   <button class="primary" id="create" type="button">Create countdown</button>
   <p id="err" class="note" aria-live="polite"></p>
 </section>
+<section class="card" id="mine"><h2>My countdowns</h2><ul id="mineList" class="mine"></ul><p class="note">Saved on this device when you create one.</p></section>
 <section id="show" hidden>
-  <h2 id="title"></h2>
+  <h2 id="title"></h2><p id="msgOut" class="msg"></p>
   <div class="units" aria-live="off"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>minutes</div><div><b id="s">0</b>seconds</div></div>
+  <div class="pbar" id="pbar" hidden><i id="pfill"></i></div><p class="note" id="ptxt"></p>
   <p id="state" aria-live="polite"></p>
+  <p class="extra" id="extra"></p>
   <p class="when" id="when"></p>
-  <div class="row"><button type="button" id="copy">Copy link</button><button type="button" id="ics">Add to calendar</button><button type="button" id="edit">Make another</button></div>
+  <div class="row ctl"><button type="button" id="copy">Copy link</button><a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" id="ics">Add to calendar (.ics)</button><a class="btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button type="button" id="full">Full screen</button><button type="button" id="emb">Copy embed code</button><button type="button" id="edit">Make another</button><label class="field"><span><input id="sound" type="checkbox"> Chime at zero</span></label></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
   <p id="cmsg" aria-live="polite"></p>
 </section>
 </main>
